@@ -7,8 +7,8 @@ We had some issues like running into this when trying to send both a b64 encoded
 
 This is the kind of approach that we found the most reliable and I hope it can save time for others in the same situation.
 
- curl -v -X POST -H "Content-Type: application/json"  https://foo.bar/api/image     -d @<(
-      printf ' { "image": "data:image/webp;base64,'
-      /usr/bin/base64  ~/vertical_4.jpg | tr -d '\n'
-      printf '", "assayInstance": "Q", "email": "eric@meterbolic.org"}\n'
-    )
+` curl -v -X POST -H "Content-Type: application/json"  https://foo.bar/api/image     -d @<(`
+      `printf ' { "image": "data:image/webp;base64,'`
+      `/usr/bin/base64  ~/vertical_4.jpg | tr -d '\n'`
+      `printf '", "assayInstance": "Q", "email": "eric@meterbolic.org"}\n'`
+    `)`
